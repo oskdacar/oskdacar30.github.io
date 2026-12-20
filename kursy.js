@@ -27,17 +27,17 @@ document.addEventListener('keydown', e => {
 const gallery = one('.gallery');
 const shots = many('.shot');
 let current = 0;
-function movePhoto(delta) {
-  const i = (current + delta + shots.length) % shots.length;
-  pickCourse(i);
-  if (tabs.some(tab => location.hash === '#' + tab.dataset.tab)) {
-    history.replaceState(null, '', '#' + tabs[i].dataset.tab);
-  }
+const subject = one('#subject');
+function chooseSubject(id) {
+  if (!subject || subject.disabled) return;
+  subject.value = id;
+  subject.dispatchEvent(new Event('change'));
+  one('#status').textContent = '';
 }
-function showPhoto(i) {
-  if (!gallery) return;
-  current = (i + shots.length) % shots.length;
+function movePhoto(delta) {
+  current = (current + delta + shots.length) % shots.length;
   shots.forEach((shot, n) => { shot.hidden = n !== current; });
+  chooseSubject(shots[current].dataset.course);
 }
 if (gallery) {
   one('.switch', gallery).hidden = false;
@@ -54,89 +54,16 @@ if (gallery) {
     start = null;
   }, {passive:true});
 }
-const tabs = many('[data-tab]');
-const subject = one('#subject');
-function pickCourse(i, scroll = false, explicit = true) {
-  tabs.forEach((tab, n) => {
-    const active = i === n;
-    tab.tabIndex = active ? 0 : -1;
-    tab.setAttribute('aria-selected', String(active));
-    document.getElementById(tab.dataset.tab).hidden = !active;
-  });
-  if (scroll) one('#kursy').scrollIntoView();
-  if (explicit && subject && !subject.disabled) {
-    subject.value = tabs[i].dataset.tab;
-    subject.dispatchEvent(new Event('change'));
-    one('#status').textContent = '';
-  }
-  showPhoto(i);
-}
-if (tabs.length) {
-  const group = one('.choices');
-  group.setAttribute('role','tablist');
-  group.setAttribute('aria-label','Rodzaj szkolenia');
-  tabs.forEach((tab, i) => {
-    const id = tab.dataset.tab;
-    const panel = document.getElementById(id);
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', id);
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
-    tab.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      e.preventDefault();
-      pickCourse(i, true);
-      history.replaceState(null, '', '#' + id);
-    });
-    tab.addEventListener('keydown', e => {
-      if (e.key === ' ') { e.preventDefault(); tab.click(); return; }
-      const n = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1}[e.key];
-      if (n === undefined) return;
-      e.preventDefault();
-      const next = tabs[(n + tabs.length) % tabs.length];
-      next.focus({preventScroll:true});
-      next.click();
-    });
-  });
-  const selected = () => tabs.findIndex(tab => '#' + tab.dataset.tab === location.hash);
-  pickCourse(Math.max(0,selected()), false, selected() >= 0);
-  function restoreCourse() {
-    if (selected() !== -1) pickCourse(selected(), true);
-  }
-  window.addEventListener('hashchange',restoreCourse);
-  window.addEventListener('load',restoreCourse, {once:true});
-  one('.down').addEventListener('click', () => pickCourse(current, false));
-}
 
-many('.quiz').forEach(quiz => {
-  const answers = many('.answer', quiz);
-  const reset = one('.reset', quiz);
-  const note = one('.feedback p', quiz);
-  const summary = one('b', note);
-  quiz.hidden = false;
-  answers.forEach(answer => answer.addEventListener('click', () => {
-    const keyboard = answer.matches(':focus-visible');
-    const right = answer.dataset.right === '1';
-    const correct = answers.find(b => b.dataset.right === '1');
-    const letter = one('span', correct).textContent;
-    correct.classList.add('correct');
-    if (!right) answer.classList.add('wrong');
-    summary.textContent = right ? 'Dobra odpowiedź!' : 'Poprawna odpowiedź to ' + letter + '.';
-    summary.classList.toggle('miss', !right);
-    reset.hidden = note.hidden = false;
-    answers.forEach(b => { b.disabled = true; });
-    if (keyboard) reset.focus({preventScroll:true});
-  }));
-  reset.addEventListener('click', () => {
-    answers.forEach(b => {
-      b.disabled = false;
-      b.classList.remove('correct','wrong');
-    });
-    reset.hidden = note.hidden = true;
-    answers[0].focus({preventScroll:true});
-  });
-});
+if (gallery) {
+  function restoreCourse() {
+    const index = shots.findIndex(shot => location.hash === '#' + shot.dataset.course);
+    if (index >= 0) movePhoto(index - current);
+  }
+  restoreCourse();
+  window.addEventListener('hashchange',restoreCourse);
+  one('.pitch .outline').addEventListener('click', () => chooseSubject(shots[current].dataset.course));
+}
 
 const form = one('#request');
 if (form) {
@@ -149,15 +76,10 @@ if (form) {
       ? 'Ile osób chcesz przeszkolić, na jakim urządzeniu i w jakiej miejscowości?'
       : 'W które dni możesz przyjechać?';
   }
-  const topInquiry = one('.pitch .outline');
-  if (topInquiry) topInquiry.addEventListener('click', () => pickCourse(current));
   form.addEventListener('input', () => { if (!button.disabled) status.textContent = ''; });
   subject.addEventListener('change', placeholder);
   many('[data-subject]').forEach(a => a.addEventListener('click', () => {
-    if (button.disabled) return;
-    subject.value = a.dataset.subject;
-    status.textContent = '';
-    placeholder();
+    chooseSubject(a.dataset.subject);
   }));
   form.addEventListener('submit', async e => {
     e.preventDefault();
