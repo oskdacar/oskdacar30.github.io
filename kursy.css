@@ -390,3 +390,18 @@ footer{padding-block:2.35rem 1.7rem;border-top:1px solid var(--line)}
 .subhero h1 .course-code{display:block;letter-spacing:normal;word-spacing:normal;line-height:1.35;font-variation-settings:normal}
 
 .shot.wozki img{width:136%;height:136%;inset:-18% auto auto -22%}
+
+.bar .call{white-space:nowrap}
+@media(min-width:1041px) and (max-width:1399px){
+ #nav{margin-left:clamp(18px,calc(20vw - 212px),68px);gap:clamp(14px,calc(7vw - 66px),32px)}
+}
+@media(min-width:1181px) and (max-width:1230px){
+ #nav a{font-size:.95rem}
+}
+@media(min-width:1041px) and (max-width:1100px){
+ #nav a{font-size:.89rem}
+ .bar .call{padding-inline:.75rem}
+}
+@media(max-width:1040px){
+ .js nav.open{max-height:calc(100dvh - var(--header));overflow-y:auto}
+}
