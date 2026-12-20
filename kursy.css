@@ -68,7 +68,7 @@ nav a{font-size:1rem;font-weight:645;letter-spacing:-.018em;white-space:nowrap;p
 .shot:not([hidden]){animation:appear .38s ease}
 @keyframes appear{from{opacity:.5}}
 .shot img{transition:transform .65s}
-.wozki img,img.wozki{object-position:center 37%}
+.wozki img,img.wozki{object-position:68% 50%}
 .teleskop img,img.teleskop{object-position:58% center}
 .podesty img,img.podesty{object-position:74% center}
 .shot:after{content:"";background:linear-gradient(0deg,#100d09b8,transparent 33%)}
@@ -91,6 +91,8 @@ nav a{font-size:1rem;font-weight:645;letter-spacing:-.018em;white-space:nowrap;p
 .choice:last-child{padding-right:0}
 .choice+.choice:before{content:"";position:absolute;left:0;height:43%;width:1px;background:var(--line)}
 .choice small{display:block;margin-top:6px;color:#686963;font-size:.93rem;font-weight:590;letter-spacing:0}
+.choice small{display:flex;align-items:center;gap:12px}
+.choice b{color:#34342f;font-weight:720;border-left:1px solid #cbc9c3;padding-left:12px;line-height:1}
 .machine{height:auto;aspect-ratio:88/64;width:clamp(58px,5.2vw,78px);stroke-width:2.65;transition:transform .22s}
 .choice .caret{width:1.06em;height:1.06em;margin-left:auto}
 .choice[aria-selected="true"]:after{content:"";display:block;position:absolute;inset:auto 0 -1px;height:4px;background:var(--orange)}
@@ -263,7 +265,8 @@ footer{padding-block:2.35rem 1.7rem;border-top:1px solid var(--line)}
  .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
  .choice,.choice:first-child,.choice:last-child{font-size:clamp(.89rem,3.35vw,1.04rem);flex-direction:column;text-align:center;padding:1.15rem 2px;gap:8px;align-items:center}
  .choice span{max-width:10ch;display:flex;flex-direction:column;justify-content:space-between;align-items:center;height:100%;text-wrap:balance}
- .choice small{margin-top:7px;font-size:.78rem}
+ .choice small{margin-top:8px;font-size:.78rem;gap:6px;white-space:nowrap}
+ .choice b{padding-left:6px}
  .choice+.choice:before{display:none}
  .choice .machine{width:52px}
  .choice[aria-selected="true"]:after{height:3px}
@@ -325,6 +328,8 @@ footer{padding-block:2.35rem 1.7rem;border-top:1px solid var(--line)}
 @media(max-width:359px){
  .call span{display:none}
  .choice,.choice:first-child,.choice:last-child{font-size:.78rem}
+ .choice small{font-size:.73rem;gap:4px}
+ .choice b{padding-left:4px}
  .switch button{width:36px}
  .pitch .btn{font-size:.84rem}
  .panel .actions{gap:10px}
