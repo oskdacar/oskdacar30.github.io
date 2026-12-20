@@ -1,8 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-	<url>
-		<loc>http://oskdacar.com/index.html</loc>
-	</url>
-	<url>
-		<loc>http://oskdacar.com/Polityka-prywatnosci.html</loc>
-	</url>
+  <url><loc>https://oskdacar.com/</loc></url>
+  <url><loc>https://oskdacar.com/kurs-wozki-widlowe/</loc></url>
+  <url><loc>https://oskdacar.com/kurs-ladowarki-teleskopowe/</loc></url>
+  <url><loc>https://oskdacar.com/kurs-podesty-ruchome/</loc></url>
 </urlset>
