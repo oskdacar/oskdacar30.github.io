@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /oskdacar30.github.io-main/
 Sitemap: https://oskdacar.com/sitemap.xml
