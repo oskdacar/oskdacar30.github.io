@@ -389,4 +389,4 @@ footer{padding-block:2.35rem 1.7rem;border-top:1px solid var(--line)}
 
 .subhero h1 .course-code{display:block;letter-spacing:normal;word-spacing:normal;line-height:1.35;font-variation-settings:normal}
 
-@media(max-width:600px){.shot.wozki{background:#746d6a}.shot.wozki img{height:calc(100% - 25px);-webkit-mask-image:linear-gradient(black 86%,transparent);mask-image:linear-gradient(black 86%,transparent)}}
+.shot.wozki img{width:136%;height:136%;inset:-18% auto auto -22%}
